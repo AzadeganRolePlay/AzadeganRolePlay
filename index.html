@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AzadeganRolePlay | آزادگان رول‌پلی</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#02040d;--c1:#00d4ff;--c2:#2a6bff;--tx:#e6f3ff;--mu:#8aa6c8;--card:rgba(8,16,40,.72);--bd:rgba(0,170,255,.28);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.tw{animation:tw 3s infinite alternate}@keyframes tw{from{opacity:.2}to{opacity:1}}
+.cl{animation:dr 60s linear infinite}@keyframes dr{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
+.bm{transform-origin:800px 700px;animation:sw 9s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.sg{animation:fl 5s infinite;filter:drop-shadow(0 0 10px #00d4ff) drop-shadow(0 0 30px #2a6bff)}
+@keyframes fl{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.55}50%{opacity:1}93%{opacity:.8}95%{opacity:1}}
+.neon{font-family:Orbitron,sans-serif;font-weight:900;background:linear-gradient(90deg,#00d4ff,#2a6bff,#a855ff,#ff3d9a,#00d4ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgb 6s linear infinite;filter:drop-shadow(0 0 8px rgba(0,180,255,.8))}
+@keyframes rgb{to{background-position:300% 0}}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 22px;background:rgba(2,6,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:46px;height:46px;overflow:visible}
+.ring{transform-origin:50px 50px;animation:sp 8s linear infinite}.ring2{transform-origin:50px 50px;animation:sp 5s linear infinite reverse}@keyframes sp{to{transform:rotate(360deg)}}
+.logo b{font-size:1.05rem}
+nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a,.btn{color:var(--tx);text-decoration:none;padding:8px 14px;border-radius:10px;border:1px solid transparent;font:inherit;cursor:pointer;background:none;transition:.25s}
+nav a:hover{border-color:var(--bd);background:rgba(0,150,255,.12)}
+.btn{background:linear-gradient(135deg,var(--c1),var(--c2));font-weight:700;color:#00101f;box-shadow:0 0 18px rgba(0,170,255,.45)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,200,255,.8)}
+.btn.g{background:rgba(0,150,255,.12);color:var(--c1);border-color:var(--bd);box-shadow:none}
+.btn.r{background:rgba(255,60,90,.15);color:#ff7a9a;border-color:rgba(255,80,120,.4);box-shadow:none}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+#tk{position:sticky;top:67px;z-index:25;text-align:center;height:0}
+#tk .pull{position:absolute;left:50%;transform:translateX(-50%);top:0;border:1px solid var(--bd);border-top:0;background:rgba(2,10,30,.9);color:var(--c1);padding:5px 22px;border-radius:0 0 14px 14px;cursor:pointer;font:inherit;font-size:.85rem}
+#tk .dr{position:absolute;top:0;inset-inline:0;max-height:0;overflow:hidden;background:rgba(2,10,30,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);transition:max-height .6s cubic-bezier(.2,.8,.2,1)}
+#tk.open .dr{max-height:230px}
+#tk.open .pull{top:230px}
+.dr .in{display:flex;gap:16px;justify-content:center;padding:26px 16px;flex-wrap:wrap}
+.tc{width:min(300px,90%);padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);cursor:pointer;transition:.3s;text-align:start}
+.tc:hover{transform:translateY(-4px);box-shadow:0 0 24px rgba(0,170,255,.45)}
+.tc h4{color:var(--c1);margin-bottom:4px}.tc p{font-size:.82rem;color:var(--mu)}
+section{max-width:1100px;margin:0 auto;padding:80px 20px}
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.hero h1{font-size:clamp(1.9rem,7vw,4.6rem);letter-spacing:2px}
+.hero p{color:var(--mu);max-width:560px;line-height:2}
+h2{font-size:1.6rem;margin-bottom:22px;color:var(--c1);text-shadow:0 0 14px rgba(0,200,255,.7)}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:26px;backdrop-filter:blur(8px)}
+.empty{text-align:center;color:var(--mu);padding:34px 10px;border:1px dashed var(--bd);border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}
+label{display:block;margin:12px 0 6px;font-size:.9rem;color:var(--mu)}
+input,textarea,select{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--bd);background:rgba(0,10,30,.7);color:var(--tx);font:inherit;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--c1);box-shadow:0 0 14px rgba(0,200,255,.4)}
+input.l{direction:ltr;text-align:left;font-family:monospace}
+.help{font-size:.82rem;color:var(--mu);line-height:2;background:rgba(0,120,255,.08);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:8px}
+.help .btn{display:inline-block;margin-bottom:8px}
+.msg{min-height:24px;margin-top:10px;font-size:.88rem;color:#ff7a9a}.msg.ok{color:#4dffb0}
+#app{position:fixed;inset:0;z-index:60;background:rgba(2,4,13,.93);backdrop-filter:blur(10px);overflow:auto;display:none;padding:20px}
+#app.on{display:block}
+.step{display:flex;direction:ltr;justify-content:center;gap:10px;margin:6px 0 24px;flex-wrap:wrap}
+.step span{padding:7px 16px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);font-size:.85rem}
+.step span.a{color:#00101f;background:linear-gradient(135deg,var(--c1),var(--c2));font-weight:700}.step span.d{color:var(--c1)}
+.wrap{max-width:1100px;margin:0 auto}
+.chc{padding:20px;text-align:center;cursor:pointer;transition:.3s;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
+.chc:hover{transform:translateY(-5px);box-shadow:0 0 26px rgba(0,170,255,.5)}
+.av{width:78px;height:78px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:2rem;border:2px solid var(--c1);background:radial-gradient(#0a2a55,#030a1c);box-shadow:0 0 18px rgba(0,200,255,.6)}
+.dash{display:grid;grid-template-columns:220px 1fr;gap:18px}
+.side{display:flex;flex-direction:column;gap:6px}.side button{text-align:start}.side .on{background:rgba(0,150,255,.2);color:var(--c1);border-color:var(--bd)}
+.idc{max-width:460px;margin:auto;border:1px solid var(--c1);border-radius:16px;overflow:hidden;box-shadow:0 0 30px rgba(0,170,255,.4);background:linear-gradient(160deg,#0a2347,#050c1f)}
+.idc .h{padding:14px 18px;background:rgba(0,150,255,.15);display:flex;justify-content:space-between;align-items:center}
+.idc dl{padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:10px 16px}.idc dt{color:var(--mu)}.idc dd{font-weight:700}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99;background:#04163a;border:1px solid var(--c1);padding:10px 22px;border-radius:12px;box-shadow:0 0 20px rgba(0,200,255,.6);opacity:0;transition:.4s;pointer-events:none}.toast.on{opacity:1}
+footer{text-align:center;color:var(--mu);padding:30px;font-size:.85rem;border-top:1px solid var(--bd)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:700}
+.badge.open{background:rgba(0,200,120,.15);color:#4dffb0}
+.badge.closed{background:rgba(255,80,100,.15);color:#ff7a9a}
+.badge.replied{background:rgba(0,150,255,.15);color:var(--c1)}
+.ticket-card{border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--card)}
+.ticket-card .meta{font-size:.8rem;color:var(--mu);margin-bottom:8px;display:flex;gap:12px;flex-wrap:wrap}
+.ticket-card .reply-box{margin-top:12px;padding-top:12px;border-top:1px dashed var(--bd)}
+.admin-stat{text-align:center;padding:18px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.admin-stat h3{font-size:1.8rem;color:var(--c1);margin-bottom:4px}
+.admin-stat p{font-size:.85rem;color:var(--mu)}
+.table{width:100%;border-collapse:collapse;font-size:.9rem}
+.table th,.table td{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:right}
+.table th{color:var(--c1);font-weight:700}
+.table tr:hover td{background:rgba(0,150,255,.06)}
+@media(max-width:720px){.dash{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;flex-wrap:nowrap}nav a:not(.keep){display:none}}
+</style>
+</head>
+<body>
+<svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#01030c"/><stop offset=".6" stop-color="#05163a"/><stop offset="1" stop-color="#0a3b7a"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g id="stars"></g>
+<g filter="url(#bl)" opacity=".35"><ellipse class="cl" cx="0" cy="190" rx="260" ry="34" fill="#4a8cff"/><ellipse class="cl" style="animation-delay:-30s;animation-duration:80s" cx="0" cy="300" rx="320" ry="40" fill="#2a6bff"/></g>
+<g class="bm" opacity=".16"><polygon points="800,700 700,-100 900,-100" fill="#00d4ff"/></g>
+<path d="M0 640 Q300 520 620 600 T1200 560 T1600 610 V900 H0Z" fill="#06142e"/>
+<path d="M0 720 Q400 600 800 560 Q1200 520 1600 650 V900 H0Z" fill="#040c20"/>
+<g class="sg" font-family="Orbitron,sans-serif" font-weight="900" text-anchor="middle" fill="#dff6ff"><text x="800" y="548" font-size="92" letter-spacing="14">AZADEGAN</text><text x="800" y="598" font-size="34" letter-spacing="38" fill="#7fd8ff">ROLEPLAY</text></g>
+<path d="M0 800 Q500 740 900 770 T1600 760 V900 H0Z" fill="#020712"/>
+<g id="city"></g>
+</svg>
+
+<header>
+<a class="logo" href="#top" aria-label="Azadegan RP">
+<svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#2a6bff"/></linearGradient></defs>
+<circle class="ring" cx="50" cy="50" r="46" fill="none" stroke="url(#lg)" stroke-width="3" stroke-dasharray="40 14"/>
+<circle class="ring2" cx="50" cy="50" r="38" fill="none" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="6 10"/>
+<polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="#030a1c" stroke="url(#lg)" stroke-width="3" style="filter:drop-shadow(0 0 6px #00d4ff)"/>
+<text x="50" y="58" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="26" fill="url(#lg)">AZ</text></svg>
+<b class="neon">AzadeganRolePlay</b></a>
+<nav>
+<a class="keep" href="#streamers">استریمرها</a>
+<a href="#gangs">بهترین گنگ‌ها</a>
+<a class="keep" href="#account">حساب کاربری</a>
+</nav>
+</header>
+
+<div id="tk"><div class="dr"><div class="in">
+<div class="tc" data-t="تیکت پشتیبانی"><h4>🎧 تیکت پشتیبانی</h4><p>مشکل یا سوالی دارید؟ با تیم پشتیبانی در ارتباط باشید.</p></div>
+<div class="tc" data-t="تیکت شاپ آزادگان"><h4>🛒 تیکت شاپ آزادگان</h4><p>مشکل خرید، شارژ یا تحویل آیتم‌های فروشگاه.</p></div>
+</div></div>
+<button class="pull" id="pull">▼ تیکت‌ها</button></div>
+
+<main id="top">
+<section class="hero">
+<svg class="rv" width="130" height="130" viewBox="0 0 100 100" style="overflow:visible"><circle class="ring" cx="50" cy="50" r="46" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-dasharray="40 14"/><circle class="ring2" cx="50" cy="50" r="38" fill="none" stroke="#00d4ff" stroke-width="1.2" stroke-dasharray="6 10"/><polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="#030a1c" stroke="url(#lg)" stroke-width="3" style="filter:drop-shadow(0 0 8px #00d4ff)"/><text x="50" y="58" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="26" fill="url(#lg)">AZ</text></svg>
+<h1 class="neon rv">AzadeganRolePlay</h1>
+<p class="rv" id="heroText">به شهر آزادگان خوش آمدید؛ سروری برای رول‌پلی واقعی با تم آبی و مشکی. حساب بسازید، کاراکتر انتخاب کنید و وارد پنل شهروندی شوید.</p>
+<a class="btn rv" href="#account">ثبت‌نام / ورود</a>
+</section>
+
+<section id="streamers"><h2 class="rv">استریمرهای آنلاین</h2><div id="streamersList" class="grid rv"></div></section>
+<section id="gangs"><h2 class="rv">بهترین گنگ‌ها</h2><div id="gangsList" class="grid rv"></div></section>
+
+<section id="account"><h2 class="rv">حساب کاربری</h2>
+<div class="box rv" style="max-width:520px;margin:auto">
+<div class="tabs"><button class="btn" id="tR">ثبت‌نام</button><button class="btn g" id="tL">ورود</button></div>
+<form id="f" onsubmit="return false">
+<label>نام کاربری</label><input id="u" autocomplete="username">
+<label>رمز عبور</label><input id="p" type="password" autocomplete="current-password">
+<div id="sx"><label>لایسنس استیم (Steam Hex)</label><input id="s" class="l" placeholder="steam:11000010xxxxxxx">
+<div class="help"><a class="btn" href="https://steamid.pro" target="_blank" rel="noopener">ورود به steamid.pro</a><br>
+در استیم روی گزینه «Profile» کلیک کنید، سپس روی لینکی که زیر آن است کلیک کنید تا کپی شود. داخل سایت steamid.pro در بخش جستجو CTRL+V بزنید تا اکانت استیم شما بالا بیاید. اسکرول کنید، گزینه FiveM Hex را پیدا کنید، کد steam:11000… را کپی کنید و اینجا CTRL+V کنید.</div>
+<div id="sp" class="help" style="display:none"><b style="color:var(--c1)">اکانت استیم شناسایی‌شد ✅</b><div style="margin-top:6px">اسم اکانت استیم شما: <b id="sn">—</b></div><div>SteamID64: <span id="s64" style="direction:ltr;display:inline-block;font-family:monospace"></span></div><label>اسم اکانت استیم (همان نام روی پروفایل)</label><input id="sname" maxlength=32><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><a class="btn g" id="sl" target="_blank" rel="noopener">مشاهده پروفایل</a><button type="button" class="btn g" id="sback">← Back</button></div></div></div>
+<div class="msg" id="m"></div>
+<button class="btn" id="go" style="width:100%;margin-top:6px">ساخت حساب</button></form>
+</div></section>
+</main>
+<footer>© AzadeganRolePlay — همه حقوق محفوظ است</footer>
+
+<div id="app"><div class="wrap"><div class="step" id="st"></div><div id="ap"></div></div></div>
+<div class="toast" id="to"></div>
+
+<script>
+const $=s=>document.querySelector(s),mem={};
+const ls={
+  g(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return mem[k]??d}},
+  s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}
+};
+const toast=t=>{const e=$('#to');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2800)};
+const H=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('az:'+s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=ts=>new Date(ts).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'});
+
+/* ========== ادمین‌های ثابت ==========
+   نام کاربری و رمز عبور (انگلیسی):
+   admin1  →  AzadeganAdmin1
+   admin2  →  AzadeganAdmin2
+   admin3  →  AzadeganAdmin3
+===================================== */
+const ADMIN_PASSWORDS = {
+  admin1: 'AzadeganAdmin1',
+  admin2: 'AzadeganAdmin2',
+  admin3: 'AzadeganAdmin3'
+};
+const ADMIN_HASHES = {}; // پر می‌شود بعد از لود
+
+async function initAdmins(){
+  for(const [u,p] of Object.entries(ADMIN_PASSWORDS)){
+    ADMIN_HASHES[u] = await H(p);
+  }
+  // اگر ادمین در users نبود، اضافه کن
+  const U = ls.g('az_users',{});
+  for(const u of Object.keys(ADMIN_PASSWORDS)){
+    if(!U[u]){
+      U[u] = {
+        h: ADMIN_HASHES[u],
+        steam: 'steam:11000010admin'+u.slice(-1),
+        sn: 'Admin '+u.slice(-1),
+        chars: [],
+        role: 'admin',
+        level: u === 'admin1' ? 3 : (u === 'admin2' ? 2 : 1) // سطح دسترسی
+      };
+    } else {
+      U[u].role = 'admin';
+      U[u].h = ADMIN_HASHES[u]; // همیشه هش درست باشه
+    }
+  }
+  ls.s('az_users',U);
+}
+
+function isAdmin(u){
+  return !!ADMIN_PASSWORDS[u];
+}
+
+/* ========== پس‌زمینه ========== */
+let h='';for(let i=0;i<110;i++)h+=`<circle class="tw" cx="${Math.random()*1600}" cy="${Math.random()*520}" r="${Math.random()*1.6+.3}" fill="#bfe6ff" style="animation-delay:${Math.random()*3}s"/>`;
+$('#stars').innerHTML=h;
+h='';for(let i=0;i<90;i++)h+=`<circle class="tw" cx="${Math.random()*1600}" cy="${780+Math.random()*110}" r="${Math.random()*2+.8}" fill="${['#00d4ff','#2a6bff','#ffd36b'][i%3]}" style="animation-delay:${Math.random()*3}s"/>`;
+$('#city').innerHTML=h;
+
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* ========== تیکت دراور ========== */
+$('#pull').onclick=()=>{
+  const o=$('#tk').classList.toggle('open');
+  const c=getContent();
+  $('#pull').textContent=o?'▲ بستن':(c.ticketPull||'▼ تیکت‌ها');
+};
+document.querySelectorAll('.tc').forEach(c=>c.onclick=()=>openTicket(c.dataset.t));
+
+function openTicket(t){
+  const s=ls.g('az_sess');
+  $('#ap').innerHTML=`<div class="box" style="max-width:520px;margin:60px auto">
+    <h2>${esc(t)}</h2>
+    ${s?'':'<p class="msg">برای ارسال تیکت ابتدا وارد حساب شوید.</p>'}
+    <label>موضوع</label><input id="ts">
+    <label>متن پیام</label><textarea id="tm" rows="5"></textarea>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn" id="tsend">ارسال</button>
+      <button class="btn g" id="tx">بستن</button>
+    </div>
+  </div>`;
+  $('#st').innerHTML='';
+  $('#app').classList.add('on');
+  $('#tx').onclick=()=>$('#app').classList.remove('on');
+  $('#tsend').onclick=()=>{
+    if(!s)return toast('ابتدا وارد شوید');
+    const a=$('#ts').value.trim(),b=$('#tm').value.trim();
+    if(a.length<3||b.length<10)return toast('موضوع و متن را کامل بنویسید');
+    const l=ls.g('az_tk',[]);
+    l.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), u:s, t, a, b, d:Date.now(), status:'open', replies:[]});
+    ls.s('az_tk',l);
+    toast('تیکت ثبت شد ✅');
+    $('#app').classList.remove('on');
+  };
+}
+
+/* ========== محتوا و لیست‌های داینامیک ========== */
+function getContent(){
+  return ls.g('az_content',{
+    heroText: 'به شهر آزادگان خوش آمدید؛ سروری برای رول‌پلی واقعی با تم آبی و مشکی. حساب بسازید، کاراکتر انتخاب کنید و وارد پنل شهروندی شوید.',
+    heroBtn: 'ثبت‌نام / ورود',
+    streamersTitle: 'استریمرهای آنلاین',
+    streamersEmpty: 'فعلاً استریمری آنلاین نیست.',
+    gangsTitle: 'بهترین گنگ‌ها',
+    gangsEmpty: 'لیست بهترین گنگ‌ها به‌زودی اعلام می‌شود.',
+    accountTitle: 'حساب کاربری',
+    footerText: '© AzadeganRolePlay — همه حقوق محفوظ است',
+    ticketSupportTitle: '🎧 تیکت پشتیبانی',
+    ticketSupportDesc: 'مشکل یا سوالی دارید؟ با تیم پشتیبانی در ارتباط باشید.',
+    ticketShopTitle: '🛒 تیکت شاپ آزادگان',
+    ticketShopDesc: 'مشکل خرید، شارژ یا تحویل آیتم‌های فروشگاه.',
+    ticketPull: '▼ تیکت‌ها',
+    navStreamers: 'استریمرها',
+    navGangs: 'بهترین گنگ‌ها',
+    navAccount: 'حساب کاربری'
+  });
+}
+function renderPublicLists(){
+  const streamers = ls.g('az_streamers',[]);
+  const gangs = ls.g('az_gangs',[]);
+  const c = getContent();
+  $('#heroText').textContent = c.heroText || '';
+  const heroBtn = document.querySelector('.hero .btn');
+  if(heroBtn) heroBtn.textContent = c.heroBtn || 'ثبت‌نام / ورود';
+  const streamersH2 = document.querySelector('#streamers h2');
+  if(streamersH2) streamersH2.textContent = c.streamersTitle || 'استریمرهای آنلاین';
+  const gangsH2 = document.querySelector('#gangs h2');
+  if(gangsH2) gangsH2.textContent = c.gangsTitle || 'بهترین گنگ‌ها';
+  const accountH2 = document.querySelector('#account h2');
+  if(accountH2) accountH2.textContent = c.accountTitle || 'حساب کاربری';
+  const footer = document.querySelector('footer');
+  if(footer) footer.textContent = c.footerText || '© AzadeganRolePlay — همه حقوق محفوظ است';
+  // nav
+  const navLinks = document.querySelectorAll('nav a');
+  if(navLinks[0]) navLinks[0].textContent = c.navStreamers || 'استریمرها';
+  if(navLinks[1]) navLinks[1].textContent = c.navGangs || 'بهترین گنگ‌ها';
+  if(navLinks[2]) navLinks[2].textContent = c.navAccount || 'حساب کاربری';
+  // tickets drawer
+  const tcs = document.querySelectorAll('#tk .tc');
+  if(tcs[0]){ tcs[0].querySelector('h4').textContent = c.ticketSupportTitle || '🎧 تیکت پشتیبانی'; tcs[0].querySelector('p').textContent = c.ticketSupportDesc || ''; tcs[0].dataset.t = (c.ticketSupportTitle||'').replace(/^🎧\s*/,'') || 'تیکت پشتیبانی'; }
+  if(tcs[1]){ tcs[1].querySelector('h4').textContent = c.ticketShopTitle || '🛒 تیکت شاپ آزادگان'; tcs[1].querySelector('p').textContent = c.ticketShopDesc || ''; tcs[1].dataset.t = (c.ticketShopTitle||'').replace(/^🛒\s*/,'') || 'تیکت شاپ آزادگان'; }
+  const pull = $('#pull');
+  if(pull && !pull.textContent.includes('بستن')) pull.textContent = c.ticketPull || '▼ تیکت‌ها';
+
+  const sEl = $('#streamersList');
+  if(!streamers.length){
+    sEl.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(c.streamersEmpty||'فعلاً استریمری آنلاین نیست.')}</div>`;
+  } else {
+    sEl.innerHTML = streamers.map(s=>`<div class="tc"><h4>${esc(s.name)}</h4><p>${esc(s.desc||'')}</p>${s.link?`<a class="btn g sm" href="${esc(s.link)}" target="_blank" style="margin-top:8px;display:inline-block">مشاهده</a>`:''}</div>`).join('');
+  }
+  const gEl = $('#gangsList');
+  if(!gangs.length){
+    gEl.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(c.gangsEmpty||'لیست بهترین گنگ‌ها به‌زودی اعلام می‌شود.')}</div>`;
+  } else {
+    gEl.innerHTML = gangs.map(g=>`<div class="tc"><h4>${esc(g.name)}</h4><p>${esc(g.desc||'')}</p><div style="color:var(--c1);margin-top:6px">اعضا: ${g.members||0}</div></div>`).join('');
+  }
+}
+
+/* ========== احراز هویت ========== */
+let mode='R';
+const setMode=m=>{
+  mode=m;
+  $('#sx').style.display=m=='R'?'':'none';
+  $('#go').textContent=m=='R'?'ساخت حساب':'ورود';
+  $('#tR').className='btn'+(m=='R'?'':' g');
+  $('#tL').className='btn'+(m=='L'?'':' g');
+  $('#m').textContent='';
+};
+$('#tR').onclick=()=>setMode('R');
+$('#tL').onclick=()=>setMode('L');
+const err=t=>{$('#m').className='msg';$('#m').textContent=t};
+
+$('#go').onclick=async()=>{
+  await initAdmins();
+  const u=$('#u').value.trim().toLowerCase(),p=$('#p').value,U=ls.g('az_users',{});
+  if(!/^[a-z0-9_]{3,20}$/.test(u))return err('نام کاربری: ۳ تا ۲۰ حرف انگلیسی، عدد یا _');
+  if(p.length<4)return err('رمز عبور حداقل ۴ کاراکتر باشد');
+  const hp=await H(p);
+
+  if(mode=='R'){
+    if(isAdmin(u))return err('این نام کاربری مخصوص ادمین‌هاست و قابل ثبت‌نام نیست');
+    const x=$('#s').value.trim().toLowerCase();
+    if(!/^steam:110000[0-9a-f]{9}$/.test(x))return err('لایسنس استیم نامعتبر است (مثال: steam:11000010abcdef1)');
+    if(U[u])return err('این نام کاربری قبلاً ثبت شده است');
+    if(!$('#sname').value.trim())return err('اسم اکانت استیم را وارد کنید');
+    if(Object.values(U).some(v=>v.steam==x))return err('این لایسنس استیم قبلاً ثبت شده است');
+    U[u]={h:hp,steam:x,sn:$('#sname').value.trim(),chars:[],role:'user'};
+    ls.s('az_users',U);
+  } else {
+    // ورود
+    if(isAdmin(u)){
+      // ادمین: هش را دوباره چک کن
+      if(ADMIN_HASHES[u] !== hp && U[u]?.h !== hp) return err('نام کاربری یا رمز عبور اشتباه است');
+    } else {
+      if(!U[u]||U[u].h!=hp)return err('نام کاربری یا رمز عبور اشتباه است');
+    }
+  }
+  ls.s('az_sess',u);
+  $('#p').value='';
+  $('#m').className='msg ok';
+  $('#m').textContent='موفق ✅';
+  openApp();
+};
+
+const STEAM_API='';
+const sync=()=>$('#sn').textContent=$('#sname').value.trim()||'—';
+$('#sname').addEventListener('input',sync);
+$('#sback').onclick=()=>{$('#s').value='';$('#sname').value='';$('#sname').readOnly=false;$('#sp').style.display='none';$('#s').focus()};
+$('#s').addEventListener('input',async()=>{
+  const x=$('#s').value.trim().toLowerCase(),sp=$('#sp');
+  if(!/^steam:110000[0-9a-f]{9}$/.test(x)){sp.style.display='none';return}
+  const id=BigInt('0x'+x.slice(6)).toString();
+  sp.style.display='block';$('#s64').textContent=id;$('#sl').href='https://steamcommunity.com/profiles/'+id;
+  if(STEAM_API){try{const n=(await(await fetch(STEAM_API+id)).json()).name;if(n){$('#sname').value=n;$('#sname').readOnly=true}}catch(e){}}
+  sync();
+});
+
+/* ========== جریان اپ ========== */
+const step=n=>{$('#st').innerHTML=['۱ ورود / ثبت‌نام','۲ انتخاب کاراکتر','۳ پنل'].map((t,i)=>`<span class="${i+1<n?'d':i+1==n?'a':''}">${t}</span>`).join('')};
+
+function openApp(){
+  $('#app').classList.add('on');
+  const u = ls.g('az_sess');
+  if(isAdmin(u)){
+    adminPanel();
+  } else {
+    chars();
+  }
+}
+
+function chars(){
+  step(2);
+  const u=ls.g('az_sess'),U=ls.g('az_users',{}),me=U[u];
+  if(!me){ls.s('az_sess','');$('#app').classList.remove('on');return}
+  $('#ap').innerHTML=`<div class="box" style="text-align:center">
+    <h2>انتخاب کاراکتر</h2>
+    <p style="color:var(--mu);margin-bottom:18px">لطفاً یکی از کاراکترهای خود را انتخاب کنید</p>
+    <div class="grid" style="max-width:700px;margin:auto">${(me.chars||[]).map((c,i)=>`<div class="chc" data-i="${i}"><div class="av">${c.g=='f'?'👩':'👨'}</div><b>${esc(c.n)}</b><div style="color:var(--c1);margin-top:6px">سطح ${c.lv}</div><div style="color:#4dffb0;margin-top:4px">$${c.cash.toLocaleString('en')}</div></div>`).join('')}</div>
+    <div class="help" style="max-width:420px;margin:22px auto 0;text-align:start">
+      <b>ساخت کاراکتر جدید</b>
+      <input id="cn" placeholder="Name Family" class="l" style="margin:8px 0">
+      <select id="cg" style="width:100%;padding:10px;border-radius:10px;background:#02091c;color:var(--tx);border:1px solid var(--bd);margin-bottom:10px">
+        <option value="m">مرد</option><option value="f">زن</option>
+      </select>
+      <button class="btn" id="cadd" style="width:100%">افزودن کاراکتر</button>
+    </div>
+    <div style="margin-top:18px">
+      <button class="btn g" id="out">خروج از حساب</button>
+      <button class="btn g" id="cl">← Back</button>
+    </div>
+  </div>`;
+  document.querySelectorAll('.chc').forEach(e=>e.onclick=()=>dash(+e.dataset.i));
+  $('#cadd').onclick=()=>{
+    const n=$('#cn').value.trim();
+    if(!/^[A-Za-z]{2,}\s[A-Za-z]{2,}$/.test(n))return toast('نام و نام خانوادگی انگلیسی (مثل Ali Rezaei)');
+    if((me.chars||[]).length>=3)return toast('حداکثر ۳ کاراکتر');
+    me.chars=me.chars||[];
+    me.chars.push({n,g:$('#cg').value,lv:1,cash:0,tok:0,id:String(Math.floor(Math.random()*1e8)).padStart(8,'0')});
+    ls.s('az_users',U);
+    chars();
+  };
+  $('#out').onclick=()=>{ls.s('az_sess','');$('#app').classList.remove('on')};
+  $('#cl').onclick=()=>$('#app').classList.remove('on');
+}
+
+function dash(i){
+  step(3);
+  const u=ls.g('az_sess'),U=ls.g('az_users',{}),me=U[u],c=me.chars[i];
+  const P={
+    'اطلاعات من':`<div class="idc"><div class="h"><div><b class="neon" style="font-size:1.1rem">AZADEGAN ROLEPLAY</b><div style="color:var(--mu);font-size:.8rem">کارت شناسایی شهروندی</div></div><span style="font-size:2rem">${c.g=='f'?'👩':'👨'}</span></div><dl><dt>نام</dt><dd style="direction:ltr;text-align:right">${esc(c.n)}</dd><dt>جنسیت</dt><dd>${c.g=='f'?'مؤنث':'مذکر'}</dd><dt>سطح تجربه</dt><dd>${c.lv}</dd><dt>شماره شناسایی</dt><dd style="font-family:monospace;letter-spacing:3px;color:var(--c1)">${c.id}</dd><dt>استیم هگز</dt><dd style="direction:ltr;text-align:right;font-size:.75rem">${esc(me.steam)}</dd></dl></div>`,
+    'تیکت‌ها':`<div class="grid"><div class="tc" onclick="openTicket('تیکت پشتیبانی')"><h4>🎧 تیکت پشتیبانی</h4></div><div class="tc" onclick="openTicket('تیکت شاپ آزادگان')"><h4>🛒 تیکت شاپ آزادگان</h4></div></div>`,
+    'فروشگاه':`<h3>فروشگاه شهر آزادگان</h3><div class="grid" style="margin-top:14px">${['🚗 وسایل نقلیه','🐾 حیوان خانگی','👕 لباس','👤 کاراکتر','🕶 عینک','⭐ وسایل ویژه'].map(x=>`<div class="tc"><h4>${x}</h4><p>به‌زودی</p></div>`).join('')}</div>`,
+    'کیف پول':`<div class="grid"><div class="tc"><p>پول بازی (بانک)</p><h4 style="color:#4dffb0">$${c.cash.toLocaleString('en')}</h4></div><div class="tc"><p>توکن</p><h4 style="color:#ffd36b">${c.tok}</h4></div><div class="tc"><p>کیف پول سایت</p><h4>0 تومان</h4></div></div>`,
+    'ثبت پخش زنده':`<label>آیدی کانال (آپارات)</label><input class="l" placeholder="azadegan"><div class="help">شرایط لایو: حضور در سرور با همین کاراکتر و حضور در لیست Live آپارات.</div><button class="btn" style="margin-top:12px" onclick="toast('به‌زودی فعال می‌شود')">دریافت کد تایید</button>`,
+    'تنظیمات':`<p style="color:var(--mu);line-height:2">نام کاربری: <b style="color:var(--tx)">${esc(u)}</b></p><button class="btn g" style="margin-top:12px" onclick="chars()">تغییر کاراکتر</button> <button class="btn g" onclick="ls.s('az_sess','');$('#app').classList.remove('on')">خروج</button>`,
+    'ارسال بازخورد':`<label>انتقاد یا پیشنهاد شما</label><textarea id="fb" rows="5"></textarea><button class="btn" style="margin-top:12px" onclick="{const v=$('#fb').value.trim();if(v.length<10)return toast('حداقل ۱۰ کاراکتر');const l=ls.g('az_fb',[]);l.push({u,v,d:Date.now()});ls.s('az_fb',l);$('#fb').value='';toast('ممنون از بازخورد شما')}">ارسال بازخورد</button>`
+  };
+  const k=Object.keys(P);
+  $('#ap').innerHTML=`<button class="btn g" onclick="chars()" style="margin-bottom:14px">← Back</button>
+    <div class="dash"><div class="box side">${k.map((t,j)=>`<button class="btn g${j?'':' on'}" data-k="${t}">${t}</button>`).join('')}</div>
+    <div class="box" id="pn" style="min-height:360px">${P[k[0]]}</div></div>`;
+  document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.side button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    $('#pn').innerHTML=P[b.dataset.k];
+  });
+}
+
+/* ========== پنل ادمین کامل ========== */
+function adminPanel(){
+  step(3);
+  const u = ls.g('az_sess');
+  const menus = [
+    {k:'dashboard', t:'📊 داشبورد'},
+    {k:'tickets', t:'🎫 تیکت‌ها'},
+    {k:'users', t:'👥 کاربران'},
+    {k:'content', t:'✏️ ویرایش متن‌ها'},
+    {k:'streamers', t:'📺 استریمرها'},
+    {k:'gangs', t:'🏴 گنگ‌ها'},
+    {k:'feedback', t:'💬 بازخوردها'},
+    {k:'team', t:'🛡 تیم مدیریت'},
+    {k:'settings', t:'⚙️ تنظیمات'}
+  ];
+
+  function render(k){
+    let html = '';
+    if(k==='dashboard'){
+      const tickets = ls.g('az_tk',[]);
+      const users = ls.g('az_users',{});
+      const openT = tickets.filter(t=>t.status!=='closed').length;
+      const totalU = Object.keys(users).filter(x=>!isAdmin(x)).length;
+      const fbs = ls.g('az_fb',[]).length;
+      html = `<h2>داشبورد مدیریت</h2>
+        <p style="color:var(--mu);margin-bottom:18px">خوش آمدید <b style="color:var(--c1)">${esc(u)}</b> — سطح دسترسی: ${ADMIN_PASSWORDS[u] ? 'ادمین' : ''}</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:20px">
+          <div class="admin-stat"><h3>${openT}</h3><p>تیکت باز</p></div>
+          <div class="admin-stat"><h3>${tickets.length}</h3><p>کل تیکت‌ها</p></div>
+          <div class="admin-stat"><h3>${totalU}</h3><p>کاربران</p></div>
+          <div class="admin-stat"><h3>${fbs}</h3><p>بازخورد</p></div>
+        </div>
+        <div class="help">از منوی سمت راست می‌توانید تیکت‌ها را پاسخ دهید، متن‌های سایت را تغییر دهید، استریمر و گنگ اضافه کنید و کاربران را مدیریت کنید.</div>`;
+    }
+
+    else if(k==='tickets'){
+      const tickets = ls.g('az_tk',[]).slice().reverse();
+      if(!tickets.length){
+        html = `<h2>تیکت‌ها</h2><div class="empty">هیچ تیکتی ثبت نشده است.</div>`;
+      } else {
+        html = `<h2>مدیریت تیکت‌ها <span style="font-size:.9rem;color:var(--mu)">(${tickets.length})</span></h2>
+          <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn g sm" onclick="filterTickets('all')">همه</button>
+            <button class="btn g sm" onclick="filterTickets('open')">باز</button>
+            <button class="btn g sm" onclick="filterTickets('closed')">بسته</button>
+          </div>
+          <div id="ticketList">${tickets.map(t=>ticketCard(t)).join('')}</div>`;
+      }
+    }
+
+    else if(k==='users'){
+      const users = ls.g('az_users',{});
+      const list = Object.entries(users).filter(([un])=>!isAdmin(un));
+      html = `<h2>کاربران ثبت‌نام‌شده</h2>
+        ${list.length===0?'<div class="empty">کاربری وجود ندارد.</div>':
+        `<div style="overflow-x:auto"><table class="table">
+          <thead><tr><th>نام کاربری</th><th>استیم</th><th>نام استیم</th><th>کاراکترها</th><th>عملیات</th></tr></thead>
+          <tbody>${list.map(([un,v])=>`<tr>
+            <td><b>${esc(un)}</b></td>
+            <td style="direction:ltr;font-family:monospace;font-size:.8rem">${esc(v.steam||'-')}</td>
+            <td>${esc(v.sn||'-')}</td>
+            <td>${(v.chars||[]).length}</td>
+            <td>
+              <button class="btn r sm" onclick="deleteUser('${esc(un)}')">حذف</button>
+            </td>
+          </tr>`).join('')}</tbody>
+        </table></div>`}`;
+    }
+
+    else if(k==='content'){
+      const c = getContent();
+      html = `<h2>ویرایش تمام متن‌های سایت</h2>
+        <div class="help" style="margin-bottom:14px">همه متن‌های قابل مشاهده در صفحه اصلی را از اینجا تغییر دهید. بعد از ذخیره بلافاصله اعمال می‌شود.</div>
+        
+        <h3 style="color:var(--c1);margin:18px 0 8px">بخش هیرو (بالای صفحه)</h3>
+        <label>متن معرفی</label>
+        <textarea id="edHero" rows="3">${esc(c.heroText)}</textarea>
+        <label>متن دکمه ثبت‌نام</label>
+        <input id="edHeroBtn" value="${esc(c.heroBtn||'ثبت‌نام / ورود')}">
+
+        <h3 style="color:var(--c1);margin:18px 0 8px">منوی بالای سایت</h3>
+        <label>لینک استریمرها</label>
+        <input id="edNavStr" value="${esc(c.navStreamers||'استریمرها')}">
+        <label>لینک گنگ‌ها</label>
+        <input id="edNavGang" value="${esc(c.navGangs||'بهترین گنگ‌ها')}">
+        <label>لینک حساب کاربری</label>
+        <input id="edNavAcc" value="${esc(c.navAccount||'حساب کاربری')}">
+
+        <h3 style="color:var(--c1);margin:18px 0 8px">بخش استریمرها</h3>
+        <label>عنوان بخش</label>
+        <input id="edStrTitle" value="${esc(c.streamersTitle||'استریمرهای آنلاین')}">
+        <label>متن وقتی خالی است</label>
+        <input id="edStrEmpty" value="${esc(c.streamersEmpty||'فعلاً استریمری آنلاین نیست.')}">
+
+        <h3 style="color:var(--c1);margin:18px 0 8px">بخش گنگ‌ها</h3>
+        <label>عنوان بخش</label>
+        <input id="edGangTitle" value="${esc(c.gangsTitle||'بهترین گنگ‌ها')}">
+        <label>متن وقتی خالی است</label>
+        <input id="edGangEmpty" value="${esc(c.gangsEmpty||'لیست بهترین گنگ‌ها به‌زودی اعلام می‌شود.')}">
+
+        <h3 style="color:var(--c1);margin:18px 0 8px">بخش حساب کاربری</h3>
+        <label>عنوان بخش</label>
+        <input id="edAccTitle" value="${esc(c.accountTitle||'حساب کاربری')}">
+
+        <h3 style="color:var(--c1);margin:18px 0 8px">تیکت‌ها (کشوی بالا)</h3>
+        <label>متن دکمه تیکت‌ها</label>
+        <input id="edTicketPull" value="${esc(c.ticketPull||'▼ تیکت‌ها')}">
+        <label>عنوان تیکت پشتیبانی</label>
+        <input id="edTsTitle" value="${esc(c.ticketSupportTitle||'🎧 تیکت پشتیبانی')}">
+        <label>توضیح تیکت پشتیبانی</label>
+        <input id="edTsDesc" value="${esc(c.ticketSupportDesc||'')}">
+        <label>عنوان تیکت شاپ</label>
+        <input id="edTshTitle" value="${esc(c.ticketShopTitle||'🛒 تیکت شاپ آزادگان')}">
+        <label>توضیح تیکت شاپ</label>
+        <input id="edTshDesc" value="${esc(c.ticketShopDesc||'')}">
+
+        <h3 style="color:var(--c1);margin:18px 0 8px">فوتر</h3>
+        <label>متن فوتر</label>
+        <input id="edFooter" value="${esc(c.footerText||'© AzadeganRolePlay — همه حقوق محفوظ است')}">
+
+        <button class="btn" style="margin-top:20px;width:100%" id="saveContent">ذخیره همه تغییرات</button>
+        <div class="help" style="margin-top:12px">پس از ذخیره، صفحه اصلی به‌صورت زنده به‌روز می‌شود.</div>`;
+    }
+
+    else if(k==='streamers'){
+      const list = ls.g('az_streamers',[]);
+      html = `<h2>مدیریت استریمرها</h2>
+        <div class="box" style="margin-bottom:16px;padding:16px">
+          <label>نام استریمر</label><input id="stName" placeholder="مثال: AliStream">
+          <label>توضیح کوتاه</label><input id="stDesc" placeholder="توضیح">
+          <label>لینک (آپارات / یوتیوب)</label><input id="stLink" class="l" placeholder="https://...">
+          <button class="btn" style="margin-top:12px;width:100%" id="addStreamer">افزودن استریمر</button>
+        </div>
+        <div id="stList">${list.length?list.map((s,i)=>`<div class="ticket-card">
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+            <div><b style="color:var(--c1)">${esc(s.name)}</b><p style="color:var(--mu);font-size:.85rem;margin-top:4px">${esc(s.desc||'')}</p>
+            ${s.link?`<a href="${esc(s.link)}" target="_blank" style="color:var(--c1);font-size:.8rem">${esc(s.link)}</a>`:''}</div>
+            <button class="btn r sm" onclick="removeStreamer(${i})">حذف</button>
+          </div>
+        </div>`).join(''):'<div class="empty">هنوز استریمری اضافه نشده.</div>'}</div>`;
+    }
+
+    else if(k==='gangs'){
+      const list = ls.g('az_gangs',[]);
+      html = `<h2>مدیریت گنگ‌ها</h2>
+        <div class="box" style="margin-bottom:16px;padding:16px">
+          <label>نام گنگ</label><input id="gName" placeholder="مثال: Azadegan Family">
+          <label>توضیح</label><input id="gDesc" placeholder="توضیح کوتاه">
+          <label>تعداد اعضا</label><input id="gMembers" type="number" min="0" value="0">
+          <button class="btn" style="margin-top:12px;width:100%" id="addGang">افزودن گنگ</button>
+        </div>
+        <div id="gList">${list.length?list.map((g,i)=>`<div class="ticket-card">
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+            <div><b style="color:var(--c1)">${esc(g.name)}</b><p style="color:var(--mu);font-size:.85rem;margin-top:4px">${esc(g.desc||'')}</p>
+            <span style="color:#4dffb0;font-size:.85rem">اعضا: ${g.members||0}</span></div>
+            <button class="btn r sm" onclick="removeGang(${i})">حذف</button>
+          </div>
+        </div>`).join(''):'<div class="empty">هنوز گنگی اضافه نشده.</div>'}</div>`;
+    }
+
+    else if(k==='feedback'){
+      const fbs = ls.g('az_fb',[]).slice().reverse();
+      html = `<h2>بازخوردهای کاربران</h2>
+        ${fbs.length?fbs.map(f=>`<div class="ticket-card">
+          <div class="meta"><span>کاربر: <b>${esc(f.u)}</b></span><span>${fmtDate(f.d)}</span></div>
+          <p style="line-height:1.8">${esc(f.v)}</p>
+        </div>`).join(''):'<div class="empty">بازخوردی ثبت نشده است.</div>'}`;
+    }
+
+    else if(k==='team'){
+      html = `<h2>تیم مدیریت آزادگان</h2>
+        <div class="help" style="margin-bottom:16px">این سه ادمین به سیستم دسترسی کامل دارند. رمزها فقط نزد تیم مدیریت است.</div>
+        <div class="grid">
+          ${Object.keys(ADMIN_PASSWORDS).map(a=>`<div class="tc" style="cursor:default">
+            <h4>🛡 ${esc(a)}</h4>
+            <p>سطح: ${a==='admin1'?'سوپر ادمین':a==='admin2'?'ادمین ارشد':'ادمین'}</p>
+            <p style="margin-top:6px;color:var(--mu);font-size:.8rem;direction:ltr;text-align:right">Password: <b style="color:var(--c1)">${esc(ADMIN_PASSWORDS[a])}</b></p>
+          </div>`).join('')}
+        </div>
+        <div class="box" style="margin-top:18px">
+          <h3 style="color:var(--c1);margin-bottom:10px">راهنمای دسترسی</h3>
+          <ul style="color:var(--mu);line-height:2;padding-right:18px">
+            <li><b>admin1</b> — دسترسی کامل به همه بخش‌ها</li>
+            <li><b>admin2</b> — مدیریت تیکت، محتوا، استریمر و گنگ</li>
+            <li><b>admin3</b> — پاسخ تیکت و مشاهده بازخورد</li>
+          </ul>
+        </div>`;
+    }
+
+    else if(k==='settings'){
+      html = `<h2>تنظیمات پنل</h2>
+        <p style="color:var(--mu);line-height:2">نام کاربری فعلی: <b style="color:var(--tx)">${esc(u)}</b></p>
+        <p style="color:var(--mu);line-height:2">نقش: <b style="color:var(--c1)">ادمین</b></p>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn g" onclick="if(confirm('همه داده‌های لوکال پاک شود؟')){localStorage.clear();location.reload()}">پاک‌سازی کامل داده‌ها</button>
+          <button class="btn g" onclick="ls.s('az_sess','');$('#app').classList.remove('on')">خروج از پنل</button>
+        </div>
+        <div class="help" style="margin-top:16px">توجه: این پنل روی localStorage مرورگر کار می‌کند. برای استفاده واقعی در سرور باید به بک‌اند متصل شود.</div>`;
+    }
+
+    $('#pn').innerHTML = html;
+
+    // event listeners بعد از رندر
+    if(k==='content'){
+      $('#saveContent').onclick=()=>{
+        const c = {
+          heroText: $('#edHero').value.trim(),
+          heroBtn: $('#edHeroBtn').value.trim(),
+          navStreamers: $('#edNavStr').value.trim(),
+          navGangs: $('#edNavGang').value.trim(),
+          navAccount: $('#edNavAcc').value.trim(),
+          streamersTitle: $('#edStrTitle').value.trim(),
+          streamersEmpty: $('#edStrEmpty').value.trim(),
+          gangsTitle: $('#edGangTitle').value.trim(),
+          gangsEmpty: $('#edGangEmpty').value.trim(),
+          accountTitle: $('#edAccTitle').value.trim(),
+          ticketPull: $('#edTicketPull').value.trim(),
+          ticketSupportTitle: $('#edTsTitle').value.trim(),
+          ticketSupportDesc: $('#edTsDesc').value.trim(),
+          ticketShopTitle: $('#edTshTitle').value.trim(),
+          ticketShopDesc: $('#edTshDesc').value.trim(),
+          footerText: $('#edFooter').value.trim()
+        };
+        ls.s('az_content',c);
+        renderPublicLists();
+        toast('همه متن‌ها ذخیره شد ✅');
+      };
+    }
+    if(k==='streamers'){
+      $('#addStreamer').onclick=()=>{
+        const name=$('#stName').value.trim(), desc=$('#stDesc').value.trim(), link=$('#stLink').value.trim();
+        if(name.length<2)return toast('نام استریمر را وارد کنید');
+        const list=ls.g('az_streamers',[]);
+        list.push({name,desc,link});
+        ls.s('az_streamers',list);
+        renderPublicLists();
+        toast('استریمر اضافه شد ✅');
+        render('streamers');
+      };
+    }
+    if(k==='gangs'){
+      $('#addGang').onclick=()=>{
+        const name=$('#gName').value.trim(), desc=$('#gDesc').value.trim(), members=parseInt($('#gMembers').value)||0;
+        if(name.length<2)return toast('نام گنگ را وارد کنید');
+        const list=ls.g('az_gangs',[]);
+        list.push({name,desc,members});
+        ls.s('az_gangs',list);
+        renderPublicLists();
+        toast('گنگ اضافه شد ✅');
+        render('gangs');
+      };
+    }
+  }
+
+  function ticketCard(t){
+    const st = t.status==='closed' ? 'closed' : (t.replies&&t.replies.length ? 'replied' : 'open');
+    const stLabel = st==='closed'?'بسته شده':st==='replied'?'پاسخ داده شده':'باز';
+    return `<div class="ticket-card" data-id="${t.id}">
+      <div class="meta">
+        <span>کاربر: <b>${esc(t.u)}</b></span>
+        <span>${esc(t.t)}</span>
+        <span>${fmtDate(t.d)}</span>
+        <span class="badge ${st}">${stLabel}</span>
+      </div>
+      <div><b style="color:var(--c1)">${esc(t.a)}</b></div>
+      <p style="margin-top:6px;line-height:1.7;color:var(--tx)">${esc(t.b)}</p>
+      ${(t.replies||[]).map(r=>`<div class="reply-box"><b style="color:#4dffb0">پاسخ ادمین (${esc(r.by)}):</b><p style="margin-top:4px">${esc(r.text)}</p><div style="font-size:.75rem;color:var(--mu)">${fmtDate(r.d)}</div></div>`).join('')}
+      ${t.status!=='closed'?`<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <input id="reply_${t.id}" placeholder="پاسخ شما..." style="flex:1;min-width:180px">
+        <button class="btn sm" onclick="replyTicket('${t.id}')">ارسال پاسخ</button>
+        <button class="btn r sm" onclick="closeTicket('${t.id}')">بستن تیکت</button>
+      </div>`:'<div style="margin-top:8px;color:var(--mu);font-size:.85rem">این تیکت بسته شده است.</div>'}
+    </div>`;
+  }
+
+  // توابع گلوبال برای onclick
+  window.replyTicket = (id)=>{
+    const inp = document.getElementById('reply_'+id);
+    const text = (inp?.value||'').trim();
+    if(text.length<3)return toast('پاسخ حداقل ۳ کاراکتر باشد');
+    const list = ls.g('az_tk',[]);
+    const t = list.find(x=>x.id===id);
+    if(!t)return;
+    t.replies = t.replies||[];
+    t.replies.push({by:u, text, d:Date.now()});
+    t.status = 'replied';
+    ls.s('az_tk',list);
+    toast('پاسخ ثبت شد ✅');
+    render('tickets');
+  };
+  window.closeTicket = (id)=>{
+    const list = ls.g('az_tk',[]);
+    const t = list.find(x=>x.id===id);
+    if(!t)return;
+    t.status = 'closed';
+    ls.s('az_tk',list);
+    toast('تیکت بسته شد');
+    render('tickets');
+  };
+  window.filterTickets = (f)=>{
+    const tickets = ls.g('az_tk',[]).slice().reverse();
+    let filtered = tickets;
+    if(f==='open') filtered = tickets.filter(t=>t.status!=='closed');
+    if(f==='closed') filtered = tickets.filter(t=>t.status==='closed');
+    $('#ticketList').innerHTML = filtered.length ? filtered.map(t=>ticketCard(t)).join('') : '<div class="empty">موردی یافت نشد.</div>';
+  };
+  window.deleteUser = (un)=>{
+    if(!confirm('کاربر «'+un+'» حذف شود؟'))return;
+    const U = ls.g('az_users',{});
+    delete U[un];
+    ls.s('az_users',U);
+    toast('کاربر حذف شد');
+    render('users');
+  };
+  window.removeStreamer = (i)=>{
+    const list = ls.g('az_streamers',[]);
+    list.splice(i,1);
+    ls.s('az_streamers',list);
+    renderPublicLists();
+    toast('حذف شد');
+    render('streamers');
+  };
+  window.removeGang = (i)=>{
+    const list = ls.g('az_gangs',[]);
+    list.splice(i,1);
+    ls.s('az_gangs',list);
+    renderPublicLists();
+    toast('حذف شد');
+    render('gangs');
+  };
+
+  $('#ap').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+      <h2 style="margin:0;color:var(--c1)">پنل مدیریت آزادگان</h2>
+      <button class="btn g" onclick="ls.s('az_sess','');$('#app').classList.remove('on')">خروج</button>
+    </div>
+    <div class="dash">
+      <div class="box side" id="adminSide">
+        ${menus.map((m,i)=>`<button class="btn g${i?'':' on'}" data-k="${m.k}">${m.t}</button>`).join('')}
+      </div>
+      <div class="box" id="pn" style="min-height:420px"></div>
+    </div>`;
+
+  document.querySelectorAll('#adminSide button').forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll('#adminSide button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      render(b.dataset.k);
+    };
+  });
+  render('dashboard');
+}
+
+/* ========== شروع ========== */
+(async()=>{
+  await initAdmins();
+  renderPublicLists();
+  if(ls.g('az_sess') && ls.g('az_users',{})[ls.g('az_sess')]){
+    $('#go').textContent = isAdmin(ls.g('az_sess')) ? 'ورود به پنل ادمین' : 'ورود به پنل';
+  }
+  setMode('R');
+})();
+</script>
+</body>
+</html>
